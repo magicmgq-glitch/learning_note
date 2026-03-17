@@ -1,0 +1,25 @@
+# Django 项目专属忽略规则
+# 虚拟环境目录
+venv/
+ENV/
+
+# Python 编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 环境变量文件
+.env
+
+# Django 专用
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+static_collect/
+media/
+
+# 开发环境配置
+.idea/
+.vscode/
+*.swp
+*.swo

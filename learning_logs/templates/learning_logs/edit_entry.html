@@ -1,0 +1,28 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block content %}
+    <p>
+        <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a>
+    </p>
+    <p>编辑条目</p>
+
+    <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+
+        <!-- 渲染表单字段 -->
+        {% if form.errors %}
+            <ul>
+                {% for field in form %}
+                	{% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <button type="submit" name="submit">保存</button>
+        <button type="button" onclick="window.location.href='{% url 'learning_logs:topic' topic.id %}'">取消</button>
+    </form>
+
+{% endblock content %}

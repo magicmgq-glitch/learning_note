@@ -1,0 +1,14 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block content %}
+
+    <p>删除条目：{{ entry }}</p>
+    <p>你确定要删除这个条目吗？</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">删除</button>
+        <a href="{% url 'learning_logs:topic' topic.id %}">取消</a>
+    </form>
+
+{% endblock content %}
